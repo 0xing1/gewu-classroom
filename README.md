@@ -38,12 +38,6 @@
 | :---: | :---: |
 | ![母液回用实验](media/screenshots/05-recycle-lab.png) | ![课堂活动单](media/screenshots/06-classroom-guide.png) |
 
-<p align="center">
-  <img src="media/screenshots/07-mobile-home.png" alt="移动端 390×844 竖屏展馆" width="240" />
-  <br />
-  <sub>移动端（390 × 844）：自适应双层展馆排版，支持触控拖拽旋转模型</sub>
-</p>
-
 > 截图均由本地静态 HTTP 服务 + 无头 Chrome（WebGL）真实渲染采集。
 
 ---
