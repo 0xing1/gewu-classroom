@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312624e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='15' fill='white'%3EAl%3C/text%3E%3C/svg%3E">
+  <title>铝土矿制氧化铝 · 拜耳法 3D 化学课件</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="course.js"></script>
+</head>
+<body>
+  <div class="course" id="course">
+    <header class="topbar">
+      <div class="brand">
+        <a id="factory-entry" class="factory-back" data-factory-return href="factory.html"><span aria-hidden="true">←</span> 返回工厂</a>
+        <div class="element" aria-hidden="true"><small>13</small>Al</div>
+        <div><div class="brand-meta">高中化学 · 工业流程课</div><h1>铝土矿制氧化铝</h1></div>
+      </div>
+      <div class="toolbar" aria-label="场景控制">
+        <button id="play" class="primary" title="自动播放 02–07；01 由操作台手动控制" aria-pressed="false"><span data-icon="play"></span><span id="play-label">全线运行</span></button>
+        <button id="cut" title="切换设备剖面" aria-pressed="true"><span data-icon="layers"></span>剖面</button>
+        <button id="track" aria-controls="trace-guide" aria-expanded="false"><span data-icon="scan"></span><span id="track-label">物料追踪</span></button>
+        <button id="lab-toggle" type="button" aria-controls="data-lab" aria-expanded="false" hidden><span data-icon="flask"></span>动手实验</button>
+        <button id="reset" title="回到初始工段和视角"><span data-icon="reset"></span>复位</button>
+        <button id="fullscreen" title="切换全屏" aria-pressed="false"><span data-icon="expand"></span><span id="fullscreen-label">全屏</span></button>
+      </div>
+    </header>
+
+    <aside class="lesson" aria-labelledby="lesson-title">
+      <div class="lesson-intro">
+        <div class="lesson-topline">
+          <div class="eyebrow"><span id="lesson-index">02</span><span>拜耳法</span></div>
+          <a id="recycle-entry" class="recycle-entry" href="recycle.html">回用实验 <span aria-hidden="true">→</span></a>
+        </div>
+        <h2 id="lesson-title">高压溶出</h2>
+        <p id="lesson-deck">让铝从矿粒进入铝酸钠溶液。</p>
+      </div>
+      <div class="lesson-tabs" role="tablist" aria-label="讲解类型">
+        <button id="tab-route" role="tab" aria-selected="true" aria-controls="lesson-content" data-tab="route">工艺路线</button>
+        <button id="tab-chemistry" role="tab" aria-selected="false" aria-controls="lesson-content" tabindex="-1" data-tab="chemistry">关键知识</button>
+        <button id="tab-questions" role="tab" aria-selected="false" aria-controls="lesson-content" tabindex="-1" data-tab="questions">课堂探究</button>
+      </div>
+      <div class="lesson-scroll" id="lesson-scroll"><section id="lesson-content" role="tabpanel" aria-labelledby="tab-route" tabindex="0"></section></div>
+      <div class="lesson-footer"><a href="classroom.html">课堂活动单与教案 <span aria-hidden="true">↗</span></a><a data-factory-return href="factory.html"><span aria-hidden="true">←</span> 返回工厂</a></div>
+    </aside>
+
+    <main class="viewport" id="viewport" aria-label="实时三维工厂">
+      <div class="scene-frame">
+      <div class="canvas-host" id="canvas-host" tabindex="0" aria-label="三维场景；拖动旋转，滚轮缩放，方向键旋转，减号和加号缩放"></div>
+      <div class="scene-heading" id="scene-heading">
+        <h2 id="scene-title">高压溶出釜</h2>
+      </div>
+      <div class="scene-state" id="scene-state"><span id="state-label">剖面 · 追踪铝</span></div>
+      <div class="labels" id="labels" aria-hidden="true"><svg class="leaders" id="leaders"></svg><div id="label-text"></div></div>
+      <div class="prep-markers" id="prep-markers" aria-label="预处理设备定位" hidden>
+        <button type="button" data-prep="0" title="查看颚式破碎"><span>1</span> 破碎机</button>
+        <button type="button" data-prep="1" title="查看筛分洗矿"><span>2</span> 洗矿筛</button>
+        <button type="button" data-prep="2" title="查看搅拌配浆"><span>3</span> 配浆槽</button>
+      </div>
+      <div class="trace-pin" id="trace-pin" aria-hidden="true" hidden></div>
+      <div class="view-tools" id="view-tools" aria-label="镜头工具">
+        <button id="zoom-in" title="放大" aria-label="放大"><span data-icon="plus"></span></button>
+        <button id="zoom-out" title="缩小" aria-label="缩小"><span data-icon="minus"></span></button>
+        <button id="view-home" title="恢复当前工段视角" aria-label="恢复当前工段视角"><span data-icon="focus"></span></button>
+      </div>
+      <div class="flow-key" id="flow-key"><span><i></i> 矿浆</span><span><i></i> 铝酸钠溶液</span><span><i></i> 闪蒸汽</span><span><i></i> 赤泥</span></div>
+      <div class="reaction" id="reaction">
+        <div class="reaction-label"><strong id="reaction-title">净离子方程式</strong></div>
+        <div class="reaction-text" id="reaction-text"></div><div class="reaction-note" id="reaction-note"></div>
+      </div>
+      <section class="prep-console" id="prep-console" aria-label="预处理操作台" hidden>
+        <div class="prep-tools">
+          <div class="prep-segments" aria-label="预处理设备">
+            <button type="button" data-prep="0" aria-pressed="false"><span>01</span> 破碎</button>
+            <button type="button" data-prep="1" aria-pressed="false"><span>02</span> 洗矿</button>
+            <button type="button" data-prep="2" aria-pressed="false"><span>03</span> 配浆</button>
+          </div>
+          <button type="button" id="prep-map" title="全厂视图" aria-pressed="false"><span data-icon="map"></span>全厂</button>
+        </div>
+        <div class="prep-run-row">
+          <button type="button" id="prep-run" aria-describedby="prep-detail"><span data-icon="play"></span><span id="prep-run-label">启动破碎</span></button>
+          <p id="prep-detail" role="status"></p>
+        </div>
+      </section>
+      <div id="scene-error" class="scene-error" hidden>无法创建 WebGL 场景。请在支持 WebGL 的 Chrome 或 Edge 中开启图形加速；左栏仍可用于讲解。</div>
+      </div>
+      <section class="data-lab" id="data-lab" aria-labelledby="lab-title" hidden>
+        <header class="lab-heading">
+          <div><p>02–03 <span>·</span> 教学模拟</p><h2 id="lab-title">溶出与闪蒸</h2></div>
+          <button type="button" id="lab-close" aria-label="关闭实验" title="关闭实验"><span data-icon="close"></span></button>
+        </header>
+        <ol class="lab-steps" id="lab-steps" aria-label="实验步骤">
+          <li><span aria-hidden="true">1</span>投料</li>
+          <li><span aria-hidden="true">2</span>加热</li>
+          <li><span aria-hidden="true">3</span>闪蒸</li>
+        </ol>
+        <div class="lab-actions" aria-label="当前实验操作">
+          <button type="button" id="lab-feed" aria-describedby="lab-status"><span>投料</span><span data-icon="arrow"></span></button>
+          <button type="button" id="lab-heat" aria-describedby="lab-status" hidden><span>启动加热</span><span data-icon="arrow"></span></button>
+          <button type="button" id="lab-valve" aria-describedby="lab-status" hidden><span>开阀闪蒸</span><span data-icon="arrow"></span></button>
+          <button type="button" id="lab-restart" aria-describedby="lab-status" hidden><span>开始新一批</span><span data-icon="arrow"></span></button>
+          <div class="lab-busy" id="lab-busy" tabindex="-1" aria-describedby="lab-status" hidden><span id="lab-busy-label"></span><span id="lab-busy-count" aria-hidden="true"></span><span class="lab-progress" aria-hidden="true"></span></div>
+        </div>
+        <p id="lab-status" role="status"></p>
+        <div class="lab-controls">
+          <label for="lab-power"><span>加热强度 <output id="lab-power-value" for="lab-power"></output></span><input id="lab-power" type="range" min="1" max="5" step="1" value="3"></label>
+          <label for="lab-duration"><span>加热时长 <output id="lab-duration-value" for="lab-duration"></output></span><input id="lab-duration" type="range" min="4" max="10" step="1" value="8"></label>
+        </div>
+        <div class="lab-legend"><span id="lab-readout-mode"></span><span id="lab-baseline" hidden></span></div>
+        <div class="lab-readings">
+          <div><span>铝溶出率</span><strong id="lab-extraction"></strong></div>
+          <div><span>加热能耗指数</span><strong id="lab-energy"></strong></div>
+        </div>
+        <figure class="lab-figure">
+          <div id="lab-chart" role="img" aria-label="铝溶出率和累计加热能耗指数随模拟时间的两条曲线"></div>
+          <figcaption>模拟时步</figcaption>
+        </figure>
+        <div class="lab-footer">
+          <button type="button" id="lab-reference">留作对照</button><button type="button" id="lab-reset">新一批</button>
+          <details class="lab-model"><summary>读图说明</summary><p>溶出率＝进入液相的铝 ÷ 矿料中的铝。3 档加热 10 步的能耗指数定为 100；未扣除回收热。曲线是教学假设，不是工业实测或操作设定。</p><p><strong>比较任务：</strong>同档位对照 5 步和 10 步。后 5 步消耗的加热能量和前 5 步一样，增加的溶出率也一样吗？</p></details>
+        </div>
+      </section>
+      <section class="trace-guide" id="trace-guide" aria-label="逐段物料追踪" hidden>
+        <div class="trace-nav">
+          <div class="trace-toolbar">
+            <label class="trace-select"><span>路线</span><select id="trace-route"></select></label>
+            <div class="trace-pagination">
+              <button type="button" id="trace-prev" aria-label="上一段" title="上一段">←</button>
+              <span id="trace-count"></span>
+              <button type="button" id="trace-next" aria-label="下一段" title="下一段">→</button>
+            </div>
+          </div>
+          <ol class="trace-stops" id="trace-stops" aria-label="路线节点"></ol>
+        </div>
+        <div class="trace-reading">
+          <div id="trace-reading-copy" aria-live="polite" aria-atomic="true">
+            <div class="trace-reading-title"><span id="trace-badge"></span><strong id="trace-title"></strong></div>
+            <p id="trace-matter"></p>
+            <p id="trace-evidence"></p>
+          </div>
+          <a id="trace-ledger" href="recycle.html?point=mother" hidden>进账本对照回用率 →</a>
+        </div>
+      </section>
+    </main>
+
+    <nav class="stations" aria-label="工段切换">
+      <p id="mobile-observation" hidden></p>
+      <div class="stations-head"><span>工艺流程</span><button id="back-to-task" type="button" hidden>返回探究 ↓</button></div>
+      <ol id="station-list"></ol>
+    </nav>
+  </div>
+</body>
+</html>

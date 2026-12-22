@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142621">
+  <title>临港铝业联合厂 · 从铝土矿到铝锭</title>
+  <link rel="stylesheet" href="factory.css">
+  <script defer src="factory.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="factory.html"><i data-icon="factory"></i><span><b>临港铝业联合厂</b><small>BAUXITE / ALUMINA / ALUMINUM</small></span></a>
+    <span class="mast-tag">现场总图 <i></i> 工艺与厂内运输</span>
+    <div class="mast-actions"><a id="course-entry" class="button" href="index.html"><i data-icon="book"></i>详细课件</a><button id="fullscreen" type="button" aria-label="全屏" title="全屏"><i data-icon="maximize"></i></button></div>
+  </header>
+  <main id="factory" data-unit="overview">
+    <section id="stage" aria-label="联合厂三维现场">
+      <div id="view" tabindex="0" aria-label="三维工厂：拖动或方向键旋转，滚轮或双指缩放"></div>
+      <div id="pins" aria-label="可点击的设备定位"></div>
+      <div id="render-message" hidden role="status"><strong>三维图形未启用</strong><p>仍可从索引阅读工艺。若要查看设备，请在浏览器中启用图形加速。</p></div>
+      <div class="frame-head"><span id="scene-index">MAP / 00</span><b id="scene-name">临港全厂 · 海侧望向厂区</b></div>
+      <div id="lenses" role="group" aria-label="全厂机位"><button id="shore-lens" type="button" aria-pressed="true">临港巡看</button><button id="map-lens" type="button" aria-pressed="false">全厂总图</button></div>
+      <label id="shore-rail"><span>沿岸移镜</span><input id="travel" aria-label="沿岸巡看位置" type="range" min="0" max="100" value="0"><b id="shore-position">西码头</b></label>
+      <div id="sight" hidden aria-hidden="true"><svg><path></path><circle r="4"></circle></svg><b></b></div>
+      <button id="asset-pin" type="button" hidden><small></small><b>查看工作面</b><span aria-hidden="true">↗</span></button>
+      <div class="tools" aria-label="镜头工具"><button id="zoom-in" title="拉近" aria-label="拉近"><i data-icon="plus"></i></button><button id="zoom-out" title="拉远" aria-label="拉远"><i data-icon="minus"></i></button><button id="recenter" title="复位当前机位" aria-label="复位当前机位"><i data-icon="reset"></i></button></div>
+      <div id="scene-note" hidden></div>
+      <div id="chem-strip" role="note" hidden><b></b><span></span></div>
+      <div class="frame-foot"><span id="motion"><i></i><b>全线待机</b></span><span>拖动环绕 / 滚轮缩放</span></div>
+      <button id="field-action" type="button" hidden><i data-icon="play"></i><span></span></button>
+      <button id="step-motion" type="button" aria-pressed="false" hidden><i data-icon="play"></i><span>仅运行此步</span></button>
+    </section>
+    <div id="mobile-control"></div>
+    <aside id="reader" aria-labelledby="title">
+      <div class="unit-kicker"><span id="unit-code">SITE / 00</span><span id="category">联合厂工艺总图</span></div>
+      <h1 id="title">从铝土矿到铝锭</h1>
+      <p id="intro">矿船在南侧靠泊，前排完成湿法提取和焙烧，经东侧筒仓交接，后排完成电解、铸造和铝锭发运。</p>
+      <div id="route" class="route" aria-label="工艺路径"></div>
+      <div class="unit-controls">
+        <button class="primary" id="unit-action" type="button" hidden><i data-icon="play"></i><span>运行设备</span></button>
+        <button id="section" type="button" aria-pressed="false" hidden><i data-icon="layers"></i><span>打开厂房剖视</span></button>
+        <button class="primary" id="first" type="button"><i data-icon="anchor"></i><span>从卸矿码头开始</span><i data-icon="arrow"></i></button>
+      </div>
+      <section id="field-index" aria-label="推荐观察点" hidden><h2>现场观察点</h2><button type="button" data-inspect="clarify"><small>05 / T-401</small><b>同一槽，为什么有两个出口？</b><span>从刮泥耙找到溢流堰 →</span></button><button type="button" data-inspect="seed"><small>06 / F-501</small><b>滤饼和母液在哪儿分开？</b><span>贴近滤布看一次卸料 →</span></button><button type="button" data-inspect="smelt"><small>09 / E-701</small><b>为什么从下层出铝？</b><span>看电极、熔盐与抽取口 →</span></button></section>
+      <div id="sample-dock"><p id="action-result" role="status" hidden></p><section id="samples" aria-label="设备工序定格" hidden><div class="sample-head"><b>工序定格</b></div><div id="sample-list"></div></section></div>
+      <button id="batch-open" type="button" hidden>动手实验：投料、调热、开阀 →</button>
+      <section id="batch-panel" aria-label="同一批矿浆的加热实验" hidden>
+        <header><b>批次实验 · 溶出与闪蒸</b><button id="batch-close" type="button">结束实验</button></header>
+        <p id="batch-status" role="status"></p><button id="batch-act" type="button">投料入釜</button>
+        <div class="setpoints"><label>加热强度 <output id="batch-power-value"></output><input type="range" id="batch-power" min="1" max="5" value="3"></label><label>加热时长 <output id="batch-duration-value"></output><input type="range" id="batch-duration" min="4" max="10" value="8"></label></div>
+        <div class="readouts"><span>溶出率 <b id="batch-yield"></b></span><span>能耗指数 <b id="batch-energy"></b></span></div>
+        <div id="batch-plot" role="img" aria-label="铝溶出率与加热能耗随模拟时步的曲线"></div>
+        <footer><button id="batch-save" type="button">留作对照</button><span id="batch-ref">横轴：模拟时步</span></footer><small>点线为预测，实线为本批；曲线是教学模型，不是厂内实测。</small>
+      </section>
+      <section id="recycle-setting" hidden><label for="return-rate">过滤母液回用比例 <output id="return-value">100%</output></label><input id="return-rate" type="range" min="0" max="100" step="10" value="100"><p id="return-reading"></p></section>
+      <section id="handoff" hidden><b>沿出口继续</b><div id="destinations"></div></section>
+      <div id="observation" class="observation" hidden><b>现场观察</b><p id="fact"></p></div>
+      <button id="question" class="question" type="button" aria-controls="answer" aria-expanded="false" hidden><i data-icon="search"></i><span></span></button><p id="answer" hidden></p>
+      <section class="reading" aria-label="厂内系统">
+        <div class="reading-head">
+          <b>厂内系统</b>
+          <div class="reading-actions">
+            <button id="route-toggle" type="button" role="switch" aria-checked="false">流向线<i aria-hidden="true"></i></button>
+            <button id="run" type="button" aria-pressed="false"><i data-icon="play"></i><span>全线运行</span></button>
+          </div>
+        </div>
+        <div id="systems" role="group" aria-label="单独查看线路"></div>
+        <p id="system-note">打开流向线可查看全部线路。点选一条单独查看，再点一次关闭。</p>
+      </section>
+      <a id="learn" class="button" href="index.html" hidden><i data-icon="book"></i><span>补充课件与课堂活动</span><i data-icon="arrow"></i></a><div class="reader-foot">相对尺寸与路线为教学重构 · 非工程设计图</div>
+    </aside>
+    <nav id="stations" aria-label="联合厂工段切换"></nav>
+  </main>
+  <noscript>请启用 JavaScript 观看三维联合厂。<a href="index.html">详细课件</a></noscript>
+</body>
+</html>

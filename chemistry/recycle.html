@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回用实验｜母液回用到哪一步？</title>
+  <link rel="stylesheet" href="recycle.css">
+  <script defer src="recycle-lab.js"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-nav"><a href="index.html?inquiry=05">← 返回晶种分解</a><a href="classroom.html#quantitative">教师用法</a></div>
+    <p class="eyebrow">拜耳法 / 定量探究</p>
+    <h1>母液回用到哪一步？</h1>
+    <div class="lab-heading-row">
+      <p class="brief" id="ledger-brief">沿着设备找铝：<strong>进了多少、滤出了多少，还有多少回到前段？</strong></p>
+      <p class="brief" id="compare-brief" hidden>前六轮母液杂质每轮不超过 <strong>30 mol</strong>，找出<strong>每轮回收铝最多</strong>的方案。</p>
+      <div class="lab-modes" role="group" aria-label="探究工作区"><button type="button" data-mode="ledger" aria-pressed="true">01 物料账本</button><button type="button" data-mode="compare" aria-pressed="false">02 六轮对照</button></div>
+    </div>
+  </header>
+
+  <main class="lab-grid" data-workspace="ledger">
+    <section class="equipment sheet" aria-labelledby="equipment-title">
+      <div class="figure-heading"><h2 id="equipment-title">从槽内到回流管</h2><span>05 · 晶种分解</span></div>
+      <iframe id="recycle-equipment" src="index.html?view=recycle" title="晶种分解与母液回流设备剖面"></iframe>
+      <p id="equipment-fallback" hidden>此设备不支持 WebGL。仍可用账本逐段查看铝的去向。</p>
+      <div class="equipment-caption">
+        <p class="equation">[Al(OH)₄]⁻(aq) → Al(OH)₃(s) + OH⁻(aq)</p>
+        <p>点标注或账本切换路线。亮线标出走哪条管，箭头表示方向，不表示流量。</p>
+        <a class="mobile-ledger-link" href="#ledger-title">查看对应读数 ↓</a>
+      </div>
+    </section>
+
+    <section class="ledger sheet" aria-labelledby="ledger-title">
+      <div class="figure-heading"><h2 id="ledger-title">逐段核对铝的去向</h2><span>每轮 · mol Al</span></div>
+      <div class="ledger-steps" role="group" aria-label="选择设备与对应物流">
+        <button type="button" data-point="growth" aria-pressed="false"><span class="ledger-index">1</span><span><strong>进分解槽</strong><small>溶解铝进入晶种分解</small></span><b><span id="ledger-feed">100</span> mol</b></button>
+        <button type="button" data-point="cake" aria-pressed="true"><span class="ledger-index">2</span><span><strong>滤布截留</strong><small>以 Al(OH)₃ 固体随滤饼走</small></span><b><span id="ledger-solid">80</span> mol</b></button>
+        <button type="button" data-point="mother" aria-pressed="false"><span class="ledger-index">3</span><span><strong>进入母液</strong><small>未析出的铝仍在液相</small></span><b><span id="ledger-dissolved">20</span> mol</b></button>
+      </div>
+      <div class="ledger-split">
+        <div class="split-bar" aria-hidden="true"><div id="split-return-bar"></div></div>
+        <dl><div><dt>↶ 沿管回用</dt><dd><output id="ledger-return" for="rate">10</output> mol</dd></div><div><dt>未回用 <small>仅模型分支</small></dt><dd><output id="ledger-unreturned" for="rate">10</output> mol</dd></div></dl>
+      </div>
+      <p id="ledger-evidence" class="fig-note" role="status">看过滤带：分解槽先析出晶体，滤布再把晶体从母液里分开。</p>
+    </section>
+
+    <section class="trial sheet" aria-labelledby="trial-title">
+      <h2 id="trial-title">调回用率，哪笔账会变？</h2>
+      <p id="ledger-prompt" class="fig-note">试把 50% 调到 70%。先说哪几项会变，再用账本核对。</p>
+      <p id="compare-prompt" hidden>预测调高回用率时杂质会怎样变，再记录两组结果。其他条件保持不变。</p>
+      <div id="model-facts" class="model-facts" aria-label="固定条件" hidden>
+        <div><span>每轮进料含铝</span><strong>100 mol</strong></div>
+        <div><span>每轮析出铝</span><strong>80 mol</strong></div>
+        <div><span>每轮新增杂质</span><strong>10 mol</strong></div>
+      </div>
+      <label class="rate-label" for="rate">母液回用率 <output id="rate-value" for="rate">50%</output></label>
+      <input type="range" id="rate" min="0" max="100" step="10" value="50" aria-describedby="rate-limits">
+      <div class="rate-limits" id="rate-limits"><span>0% · 不回用</span><span>每档 10%</span><span>100% · 全回用</span></div>
+      <div id="record-actions" class="record-actions" hidden><button id="run-a" type="button">运行并记录 A</button><button id="run-b" type="button">运行并记录 B</button></div>
+      <p id="record-status" class="feedback" role="status" hidden>每组运行都从没有回用母液开始。可用新设定覆盖旧记录。</p>
+      <details class="model-note"><summary>模型假设与计算方法</summary><p>每轮共有 100 mol 铝进入分解槽，不足由新料补足。80 mol 铝析入固体，剩下 20 mol 在充分混合的母液中。示踪杂质不进入固体，也没有其他去除途径。</p><p>本轮母液的铝和杂质按同一比例回用。每轮回用铝 = 20 × 回用率；本轮母液杂质 = 10 + 上轮母液杂质 × 回用率。所有数值是物质的量，不是浓度，设定与限值均为教学数据。</p></details>
+    </section>
+
+    <section class="compare sheet" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">每轮母液中有多少杂质？</h2>
+      <p class="fig-note">横轴是轮次，纵轴是<strong>分流前</strong>的杂质量。虚线标出限值。</p>
+      <svg id="impurity-chart" viewBox="0 0 512 218" role="img" aria-labelledby="chart-title chart-desc">
+        <title id="chart-title">六轮母液杂质量</title><desc id="chart-desc">尚无实验记录。</desc><g id="chart-plot" aria-hidden="true"></g>
+      </svg>
+      <div id="records" class="records" aria-label="实验记录摘要"></div>
+      <div class="compare-actions"><details id="data-detail" hidden><summary>查看六轮数据（mol）</summary><div id="round-data"></div></details><a id="to-decision" href="#decision" hidden>用记录验算 ↓</a></div>
+    </section>
+
+    <section id="decision" class="decision sheet" aria-labelledby="decision-title" hidden>
+      <h2 id="decision-title"><span>02</span> 用记录证明方案</h2>
+      <p>找出<strong>相邻两档</strong>：较低档合格、较高档超标。把合格档的数值写进方案。</p>
+      <form id="decision-form">
+        <label for="proposal">我建议采用<select id="proposal" required><option value="">先完成 A / B 对照</option></select></label>
+        <div class="numbers">
+          <label for="estimate-al">每轮回用铝（mol）<input id="estimate-al" type="number" min="0" step="any" required inputmode="decimal"></label>
+          <label for="estimate-six">第六轮杂质（mol）<input id="estimate-six" type="number" min="0" step="any" required inputmode="decimal"></label>
+        </div>
+        <p class="fig-note">小数保留两位。用模型记录支持判断，不只报一个档位。</p>
+        <button type="submit" id="check-decision" disabled>验算方案</button>
+      </form>
+      <p id="decision-feedback" class="feedback" role="status"></p>
+      <form id="transfer-form" hidden>
+        <h3>03　再运行一轮呢？</h3>
+        <p>仍按通过的档位回用，不改变新料带入的 10 mol。用第六轮数值推算第七轮，看看会不会超过限值。</p>
+        <div class="numbers">
+          <label for="estimate-carry">从第六轮带回（mol）<input id="estimate-carry" type="number" min="0" step="any" required inputmode="decimal"></label>
+          <label for="estimate-seven">第七轮杂质合计（mol）<input id="estimate-seven" type="number" min="0" step="any" required inputmode="decimal"></label>
+        </div>
+        <button type="submit">验证推算</button>
+        <p id="transfer-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
