@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ed">
+  <meta name="description" content="格物课堂收录交互式 3D 科普课程：物理课《环心》（聚变实验工厂）与化学课《从铝土矿到铝锭》（临港铝业联合厂与拜耳法定量实验）。">
+  <meta property="og:title" content="格物课堂 · 交互式 3D 学科展馆">
+  <meta property="og:description" content="基于 WebGL 的零构建交互式 3D 课程：探索核聚变实验堆芯与从铝土矿到铝锭的完整工业流程。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="media/gewu.svg">
+  <title>格物课堂</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main class="collection" aria-labelledby="classroom-title">
+    <header class="collection-heading">
+      <h1 id="classroom-title">格物课堂</h1>
+    </header>
+    <nav class="gallery" aria-label="选择课程">
+      <a class="exhibit fusion" data-lesson="physics" href="physics.html" draggable="false" aria-label="环心，高中物理课">
+        <div class="model"><img src="media/physics-model.webp" alt="" width="1180" height="805" draggable="false"></div>
+        <div class="caption"><h2>环心</h2><i class="enter" aria-hidden="true"></i></div>
+      </a>
+      <a class="exhibit refinery" data-lesson="chemistry" href="chemistry.html" draggable="false" aria-label="从铝土矿到铝锭，高中化学课">
+        <div class="model"><img src="media/chemistry-model.webp" alt="" width="1180" height="851" draggable="false"></div>
+        <div class="caption"><h2>从铝土矿到铝锭</h2><i class="enter" aria-hidden="true"></i></div>
+      </a>
+      <canvas class="gallery-render" aria-hidden="true"></canvas>
+    </nav>
+    <p id="view-help" hidden>拖动模型或按左右方向键旋转，按 Home 复位。轻点模型或按回车进入课程。</p>
+  </main>
+</body>
+</html>
